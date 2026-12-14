@@ -1,8 +1,12 @@
 
-import { motion, useTransform } from "motion/react";
+import { motion, useTransform, type MotionValue } from "motion/react";
 import { ArrowDown } from "lucide-react";
 
-export default function HeroContent({ progress }) {
+interface HeroContentProps {
+  progress: MotionValue<number>;
+}
+
+export default function HeroContent({ progress }: HeroContentProps) {
   // Title stays visible in initial scroll then fades out
   const titleOpacity = useTransform(progress, [0, 0.18], [1, 0]);
   const titleY = useTransform(progress, [0, 0.18], [0, -80]);

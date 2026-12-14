@@ -1,4 +1,8 @@
-export function GithubIcon({ className = "w-5 h-5" }) {
+interface IconProps {
+  className?: string;
+}
+
+export function GithubIcon({ className = "w-5 h-5" }: IconProps) {
   return (
     <svg
       className={className}
@@ -15,7 +19,7 @@ export function GithubIcon({ className = "w-5 h-5" }) {
   );
 }
 
-export function ExternalLinkIcon({ className = "w-4 h-4" }) {
+export function ExternalLinkIcon({ className = "w-4 h-4" }: IconProps) {
   return (
     <svg
       className={className}

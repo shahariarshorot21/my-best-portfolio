@@ -1,7 +1,33 @@
-import { Cloud, Zap, ShieldCheck, GraduationCap, ArrowRight } from "lucide-react";
+
+import {
+  Cloud,
+  Zap,
+  ShieldCheck,
+  GraduationCap,
+  ArrowRight,
+  type LucideIcon,
+} from "lucide-react";
+import { motion } from "framer-motion";
+
+interface ServiceItem {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  highlights: string[];
+  badge: string;
+  cardBackground: string;
+  borderColor: string;
+  hoverBorder: string;
+  glowColor: string;
+  iconColor: string;
+  iconBackground: string;
+  hoverTitle: string;
+  dotColor: string;
+  linkColor: string;
+}
 
 export default function ServicesSection() {
-  const services = [
+  const services: ServiceItem[] = [
     {
       icon: ShieldCheck,
       title: "Full-Stack Web Applications",
@@ -13,7 +39,8 @@ export default function ServicesSection() {
         "Authentication and role-based access",
       ],
       badge: "Full-Stack Development",
-      cardBackground: "bg-gradient-to-br from-cyan-950/40 via-blue-950/20 to-zinc-900/80",
+      cardBackground:
+        "bg-gradient-to-br from-cyan-950/40 via-blue-950/20 to-zinc-900/80",
       borderColor: "border-cyan-500/30",
       hoverBorder: "hover:border-cyan-400/60",
       glowColor: "bg-cyan-500/15",
@@ -34,7 +61,8 @@ export default function ServicesSection() {
         "Mobile-friendly web experiences",
       ],
       badge: "Creative Development",
-      cardBackground: "bg-gradient-to-br from-emerald-950/40 via-teal-950/20 to-zinc-900/80",
+      cardBackground:
+        "bg-gradient-to-br from-emerald-950/40 via-teal-950/20 to-zinc-900/80",
       borderColor: "border-emerald-500/30",
       hoverBorder: "hover:border-emerald-400/60",
       glowColor: "bg-emerald-500/15",
@@ -55,7 +83,8 @@ export default function ServicesSection() {
         "Improving coding and debugging skills",
       ],
       badge: "Continuous Learning",
-      cardBackground: "bg-gradient-to-br from-purple-950/40 via-indigo-950/20 to-zinc-900/80",
+      cardBackground:
+        "bg-gradient-to-br from-purple-950/40 via-indigo-950/20 to-zinc-900/80",
       borderColor: "border-purple-500/30",
       hoverBorder: "hover:border-purple-400/60",
       glowColor: "bg-purple-500/15",
@@ -76,7 +105,8 @@ export default function ServicesSection() {
         "Reusable UI components",
       ],
       badge: "Frontend Development",
-      cardBackground: "bg-gradient-to-br from-amber-950/40 via-orange-950/20 to-zinc-900/80",
+      cardBackground:
+        "bg-gradient-to-br from-amber-950/40 via-orange-950/20 to-zinc-900/80",
       borderColor: "border-amber-500/30",
       hoverBorder: "hover:border-amber-400/60",
       glowColor: "bg-amber-500/15",
@@ -89,7 +119,10 @@ export default function ServicesSection() {
   ];
 
   return (
-    <section id="services" className="py-24 bg-zinc-950 relative border-t border-white/5">
+    <section
+      id="services"
+      className="py-24 bg-zinc-950 relative border-t border-white/5"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -106,7 +139,9 @@ export default function ServicesSection() {
           </h2>
 
           <p className="mt-4 text-base sm:text-lg text-zinc-400">
-            Exploring modern web technologies and building responsive, interactive, and functional web applications through practical development projects.
+            Exploring modern web technologies and building responsive,
+            interactive, and functional web applications through practical
+            development projects.
           </p>
         </div>
 
@@ -116,9 +151,17 @@ export default function ServicesSection() {
             const Icon = srv.icon;
 
             return (
-              <div
+              <motion.div
                 key={idx}
-                className={`relative isolate overflow-hidden rounded-3xl ${srv.cardBackground} border ${srv.borderColor} ${srv.hoverBorder} p-8 transition-all duration-500 group flex flex-col justify-between shadow-xl hover:shadow-2xl`}
+                initial={{ opacity: 0, y: 45 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ amount: 0.15 }}
+                transition={{
+                  duration: 0.7,
+                  delay: idx * 0.08,
+                  ease: "easeOut",
+                }}
+                className={`relative isolate overflow-hidden rounded-3xl ${srv.cardBackground} border ${srv.borderColor} ${srv.hoverBorder} p-8 group flex flex-col justify-between shadow-xl hover:shadow-2xl`}
               >
                 {/* Card Glow */}
                 <div
@@ -172,7 +215,7 @@ export default function ServicesSection() {
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </a>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

@@ -1,33 +1,52 @@
+
 import { Briefcase, Calendar, MapPin, CheckCircle2, ArrowDown } from "lucide-react";
+import { motion } from "framer-motion";
+
+interface ExperienceItem {
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  badge: string;
+  badgeColor: string;
+  cardBackground: string;
+  borderColor: string;
+  hoverBorder: string;
+  glowColor: string;
+  hoverTitle: string;
+  companyColor: string;
+  iconColor: string;
+  description: string;
+  achievements: string[];
+  skills: string[];
+}
 
 export default function ExperienceSection() {
-  const experiences = [
-    
-{
-  role: "Secondary School Certificate (SSC)",
-  company: "Nandina M.H.K Govt. Pilot High School",
-  period: "Completed",
-  location: "Jamalpur, Bangladesh",
-  badge: "Academic Background",
-  badgeColor: "bg-amber-500/10 text-amber-400 border-amber-500/30",
-  cardBackground:
-    "bg-gradient-to-br from-amber-950/40 via-yellow-950/20 to-zinc-900/80",
-  borderColor: "border-amber-500/30",
-  hoverBorder: "hover:border-amber-400/60",
-  glowColor: "bg-amber-500/15",
-  hoverTitle: "group-hover:text-amber-300",
-  companyColor: "text-amber-400",
-  iconColor: "text-amber-400",
-  description:
-    "Completed my Secondary School Certificate (SSC) with a Science background, building a foundation in science, mathematics, and analytical thinking.",
-  achievements: [
-    "Completed secondary-level education in the Science group.",
-    "Achieved a GPA of 4.83.",
-    "Developed foundational knowledge in science and mathematics.",
-  ],
-  skills: ["Science", "Mathematics", "Analytical Thinking"],
-},
-
+  const experiences: ExperienceItem[] = [
+    {
+      role: "Secondary School Certificate (SSC)",
+      company: "Nandina M.H.K Govt. Pilot High School",
+      period: "Completed",
+      location: "Jamalpur, Bangladesh",
+      badge: "Academic Background",
+      badgeColor: "bg-amber-500/10 text-amber-400 border-amber-500/30",
+      cardBackground:
+        "bg-gradient-to-br from-amber-950/40 via-yellow-950/20 to-zinc-900/80",
+      borderColor: "border-amber-500/30",
+      hoverBorder: "hover:border-amber-400/60",
+      glowColor: "bg-amber-500/15",
+      hoverTitle: "group-hover:text-amber-300",
+      companyColor: "text-amber-400",
+      iconColor: "text-amber-400",
+      description:
+        "Completed my Secondary School Certificate (SSC) with a Science background, building a foundation in science, mathematics, and analytical thinking.",
+      achievements: [
+        "Completed secondary-level education in the Science group.",
+        "Achieved a GPA of 4.83.",
+        "Developed foundational knowledge in science and mathematics.",
+      ],
+      skills: ["Science", "Mathematics", "Analytical Thinking"],
+    },
     {
       role: "Diploma in Engineering – Computer Science & Technology",
       company: "Mymensingh Polytechnic Institute",
@@ -35,7 +54,8 @@ export default function ExperienceSection() {
       location: "Mymensingh, Bangladesh",
       badge: "Education",
       badgeColor: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30",
-      cardBackground: "bg-gradient-to-br from-cyan-950/40 via-blue-950/20 to-zinc-900/80",
+      cardBackground:
+        "bg-gradient-to-br from-cyan-950/40 via-blue-950/20 to-zinc-900/80",
       borderColor: "border-cyan-500/30",
       hoverBorder: "hover:border-cyan-400/60",
       glowColor: "bg-cyan-500/15",
@@ -49,7 +69,12 @@ export default function ExperienceSection() {
         "Building knowledge of web development and modern technologies.",
         "Practicing problem-solving and improving technical skills.",
       ],
-      skills: ["Computer Science", "Programming", "Web Development", "Problem Solving"],
+      skills: [
+        "Computer Science",
+        "Programming",
+        "Web Development",
+        "Problem Solving",
+      ],
     },
     {
       role: "Full Stack Web Developer",
@@ -58,7 +83,8 @@ export default function ExperienceSection() {
       location: "Independent Development",
       badge: "Featured Project",
       badgeColor: "bg-teal-500/10 text-teal-400 border-teal-500/30",
-      cardBackground: "bg-gradient-to-br from-emerald-950/40 via-teal-950/20 to-zinc-900/80",
+      cardBackground:
+        "bg-gradient-to-br from-emerald-950/40 via-teal-950/20 to-zinc-900/80",
       borderColor: "border-emerald-500/30",
       hoverBorder: "hover:border-emerald-400/60",
       glowColor: "bg-emerald-500/15",
@@ -72,7 +98,15 @@ export default function ExperienceSection() {
         "Worked with Express.js, MongoDB, and Better Auth for backend and authentication.",
         "Implemented role-based dashboards and pizza ordering functionality.",
       ],
-      skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MongoDB", "Express.js", "Better Auth"],
+      skills: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "MongoDB",
+        "Express.js",
+        "Better Auth",
+      ],
     },
     {
       role: "Web Developer",
@@ -81,7 +115,8 @@ export default function ExperienceSection() {
       location: "Independent Development",
       badge: "Featured Project",
       badgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/30",
-      cardBackground: "bg-gradient-to-br from-purple-950/40 via-indigo-950/20 to-zinc-900/80",
+      cardBackground:
+        "bg-gradient-to-br from-purple-950/40 via-indigo-950/20 to-zinc-900/80",
       borderColor: "border-purple-500/30",
       hoverBorder: "hover:border-purple-400/60",
       glowColor: "bg-purple-500/15",
@@ -95,7 +130,14 @@ export default function ExperienceSection() {
         "Implemented email and Google authentication using Better Auth.",
         "Worked with MongoDB and event management functionality.",
       ],
-      skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MongoDB", "Better Auth"],
+      skills: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "MongoDB",
+        "Better Auth",
+      ],
     },
   ];
 
@@ -137,7 +179,17 @@ export default function ExperienceSection() {
                 }`}
               >
                 {/* Content Card */}
-                <div className="w-full md:w-[calc(50%-2rem)]">
+                <motion.div
+                  initial={{ opacity: 0, y: 60 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ amount: 0.15,}}
+                  transition={{
+                    duration: 1.1,
+                    delay: idx * 0.12,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="w-full md:w-[calc(50%-2rem)]"
+                >
                   <div
                     className={`relative isolate overflow-hidden rounded-2xl ${exp.cardBackground} border ${exp.borderColor} ${exp.hoverBorder} p-6 sm:p-8 backdrop-blur-sm transition-all duration-500 group shadow-xl hover:shadow-2xl`}
                   >
@@ -166,7 +218,9 @@ export default function ExperienceSection() {
                         {exp.role}
                       </h3>
 
-                      <div className={`text-sm font-semibold ${exp.companyColor} mt-1 flex items-center gap-2`}>
+                      <div
+                        className={`text-sm font-semibold ${exp.companyColor} mt-1 flex items-center gap-2`}
+                      >
                         <span>{exp.company}</span>
                         <span className="text-zinc-600">•</span>
                         <span className="text-zinc-400 font-normal flex items-center gap-1 text-xs">
@@ -207,7 +261,7 @@ export default function ExperienceSection() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Central Node for Timeline */}
                 <div className="hidden md:flex items-center justify-center w-16 shrink-0 relative mt-8">

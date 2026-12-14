@@ -1,11 +1,21 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+declare global {
+  interface Window {
+    __lenis?: Lenis;
+  }
+}
+
+interface SmoothScrollProps {
+  children: ReactNode;
+}
+
 gsap.registerPlugin(ScrollTrigger);
 
-export default function SmoothScroll({ children }) {
+export default function SmoothScroll({ children }: SmoothScrollProps) {
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
@@ -15,11 +25,12 @@ export default function SmoothScroll({ children }) {
 
     window.__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
-    const tick = (t) => lenis.raf(t * 1000);
+    const tick = (t: number) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    const handleAnchorClick = (e) => {
+    const handleAnchorClick = (e: MouseEvent) => {
+      if (!(e.target instanceof Element)) return;
       const anchor = e.target.closest('a[href^="#"]');
       if (anchor) {
         const href = anchor.getAttribute("href");
@@ -28,7 +39,7 @@ export default function SmoothScroll({ children }) {
           e.preventDefault();
           lenis.scrollTo(0, { duration: 1.4 });
         } else {
-          const el = document.querySelector(href);
+          const el = document.querySelector<HTMLElement>(href);
           if (el) {
             e.preventDefault();
             lenis.scrollTo(el, { offset: -60, duration: 1.4 });

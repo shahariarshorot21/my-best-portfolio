@@ -1,8 +1,12 @@
 
-import { motion, useTransform } from "motion/react";
+import { motion, useTransform, type MotionValue } from "motion/react";
 import { ArrowDown, Code2, Rocket } from "lucide-react";
 
-export default function AboutContent({ progress }) {
+interface AboutContentProps {
+  progress: MotionValue<number>;
+}
+
+export default function AboutContent({ progress }: AboutContentProps) {
   // First slide: Philosophy & Mission
   const headOpacity = useTransform(progress, [0, 0.12, 0.35], [0, 1, 0]);
   const headY = useTransform(progress, [0, 0.12, 0.35], [40, 0, -20]);

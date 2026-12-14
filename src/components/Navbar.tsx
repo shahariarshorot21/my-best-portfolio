@@ -1,7 +1,11 @@
-
-import { useState, useEffect } from "react";
+import { useState, useEffect, type MouseEvent as ReactMouseEvent } from "react";
 import { Menu, X, Mail, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "./Icons";
+
+interface NavLink {
+  name: string;
+  href: string;
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -15,7 +19,8 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
+  const navLinks: NavLink[] = [
+    { name: "Experience", href: "#experience" },
     { name: "About", href: "#about" },
     { name: "Skills", href: "#skills" },
     { name: "Projects", href: "#projects" },
@@ -23,7 +28,10 @@ export default function Navbar() {
     { name: "Contact", href: "#contact" },
   ];
 
-  const handleNavClick = (e, href) => {
+  const handleNavClick = (
+    e: ReactMouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
     e.preventDefault();
     setMobileMenuOpen(false);
     const element = document.querySelector(href);
@@ -112,7 +120,11 @@ export default function Navbar() {
               className="p-2 text-zinc-300 hover:text-white rounded-lg bg-white/5 border border-white/10"
               aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
             </button>
           </div>
         </div>

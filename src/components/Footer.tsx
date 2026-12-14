@@ -2,6 +2,11 @@
 import { ArrowUp, Mail } from "lucide-react";
 import { GithubIcon } from "./Icons";
 
+interface NavLink {
+  name: string;
+  href: string;
+}
+
 const currentYear = new Date().getFullYear();
 
 export default function Footer() {
@@ -9,7 +14,7 @@ export default function Footer() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const navLinks = [
+  const navLinks: NavLink[] = [
     { name: "Experience", href: "#experience" },
     { name: "About", href: "#about" },
     { name: "Skills", href: "#skills" },

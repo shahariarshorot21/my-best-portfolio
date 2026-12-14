@@ -1,8 +1,15 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { useMotionValue } from "motion/react";
+import { useMotionValue, type MotionValue } from "motion/react";
+
+interface ScrollSequenceProps {
+  name: string;
+  frameCount: number;
+  scrollLength?: number;
+  children: (progress: MotionValue<number>) => ReactNode;
+}
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -11,11 +18,11 @@ export default function ScrollSequence({
   frameCount,
   scrollLength = 4000,
   children, // (progress) => JSX
-}) {
-  const wrapRef = useRef(null);
-  const canvasRef = useRef(null);
-  const imagesRef = useRef([]);
-  const [folder, setFolder] = useState(null);
+}: ScrollSequenceProps) {
+  const wrapRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const imagesRef = useRef<HTMLImageElement[]>([]);
+  const [folder, setFolder] = useState<string | null>(null);
   const [loadedCount, setLoadedCount] = useState(0);
   const loaded = loadedCount === frameCount;
 
@@ -40,14 +47,18 @@ export default function ScrollSequence({
     };
   }, [folder, frameCount]);
 
-  const draw = (index) => {
+  const draw = (index: number) => {
     const canvas = canvasRef.current;
     const img = imagesRef.current[index];
     if (!canvas || !img?.complete) return;
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
     const cr = canvas.width / canvas.height;
     const ir = img.width / img.height;
-    let w, h, x, y;
+    let w: number;
+    let h: number;
+    let x: number;
+    let y: number;
     if (ir > cr) {
       h = canvas.height; w = h * ir; x = (canvas.width - w) / 2; y = 0;
     } else {
@@ -61,6 +72,8 @@ export default function ScrollSequence({
     () => {
       if (!loaded) return;
       const canvas = canvasRef.current;
+      const trigger = wrapRef.current;
+      if (!canvas || !trigger) return;
       const state = { frame: 0 };
 
       const resize = () => {
@@ -78,7 +91,7 @@ export default function ScrollSequence({
         snap: "frame",
         onUpdate: () => draw(state.frame),
         scrollTrigger: {
-          trigger: wrapRef.current,
+          trigger,
           start: "top top",
           end: `+=${scrollLength}`,
           scrub: 0.5,

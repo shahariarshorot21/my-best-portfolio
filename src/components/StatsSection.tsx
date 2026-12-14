@@ -1,7 +1,23 @@
-import { Layers, Code, Sparkles } from "lucide-react";
+
+import { Layers, Code, Sparkles, type LucideIcon } from "lucide-react";
+import { motion } from "framer-motion";
+
+interface StatItem {
+  icon: LucideIcon;
+  value: string;
+  label: string;
+  desc: string;
+  cardBackground: string;
+  borderColor: string;
+  hoverBorder: string;
+  glowColor: string;
+  iconColor: string;
+  iconBackground: string;
+  hoverText: string;
+}
 
 export default function StatsSection() {
-  const stats = [
+  const stats: StatItem[] = [
     {
       icon: Code,
       value: "Full Stack",
@@ -18,7 +34,7 @@ export default function StatsSection() {
     },
     {
       icon: Layers,
-      value: "02+",
+      value: "04+",
       label: "Completed Projects",
       desc: "Built projects like SliceHub and WinterCare using modern web technologies",
       cardBackground:
@@ -32,9 +48,9 @@ export default function StatsSection() {
     },
     {
       icon: Code,
-      value: "08+",
+      value: "13+",
       label: "Technologies Learned",
-      desc: "HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS and MongoDB",
+      desc: "HTML, CSS, JavaScript, TypeScript, React.js, Next.js, Tailwind CSS, MongoDB, Better Auth, Node.js, Express.js, Git and GitHub",
       cardBackground:
         "bg-gradient-to-br from-purple-950/80 via-zinc-900/95 to-indigo-950/70",
       borderColor: "border-purple-500/50",
@@ -68,9 +84,17 @@ export default function StatsSection() {
             const Icon = stat.icon;
 
             return (
-              <div
+              <motion.div
                 key={i}
-                className={`relative isolate overflow-hidden rounded-2xl ${stat.cardBackground} border ${stat.borderColor} ${stat.hoverBorder} p-6 transition-all duration-500 group shadow-lg hover:shadow-2xl`}
+                initial={{ opacity: 0, y: 80 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ amount: 0.2 }}
+                transition={{
+                  duration: 0.7,
+                  delay: i * 0.15,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={`relative isolate overflow-hidden rounded-2xl ${stat.cardBackground} border ${stat.borderColor} ${stat.hoverBorder} p-6 group shadow-lg hover:shadow-2xl`}
               >
                 {/* Background Glow */}
                 <div
@@ -101,7 +125,7 @@ export default function StatsSection() {
                     {stat.desc}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

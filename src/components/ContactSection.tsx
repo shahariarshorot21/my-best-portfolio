@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, type FormEvent, type MouseEvent as ReactMouseEvent } from "react";
+import { motion } from "framer-motion";
 import {
   Mail,
   MapPin,
@@ -9,8 +10,19 @@ import {
 } from "lucide-react";
 import { GithubIcon } from "./Icons";
 
+interface ContactFormState {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}
+
+interface SocialIconProps {
+  className?: string;
+}
+
 // Facebook Icon
-function FacebookIcon({ className }) {
+function FacebookIcon({ className }: SocialIconProps) {
   return (
     <svg
       className={className}
@@ -24,7 +36,7 @@ function FacebookIcon({ className }) {
 }
 
 // LinkedIn Icon
-function LinkedinIcon({ className }) {
+function LinkedinIcon({ className }: SocialIconProps) {
   return (
     <svg
       className={className}
@@ -40,7 +52,7 @@ function LinkedinIcon({ className }) {
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
 
-  const [formState, setFormState] = useState({
+  const [formState, setFormState] = useState<ContactFormState>({
     name: "",
     email: "",
     subject: "",
@@ -51,7 +63,7 @@ export default function ContactSection() {
 
   // Mobile: Open phone dialer
   // Desktop/Laptop: Open WhatsApp chat
-  const handlePhoneClick = (e) => {
+  const handlePhoneClick = (e: ReactMouseEvent<HTMLAnchorElement>) => {
     const isMobile = /Android|iPhone|iPad|iPod/i.test(
       navigator.userAgent
     );
@@ -74,12 +86,12 @@ export default function ContactSection() {
       await navigator.clipboard.writeText(email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
-    } catch (error) {
+    } catch {
       window.location.href = `mailto:${email}`;
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const subject = encodeURIComponent(formState.subject);
@@ -130,7 +142,17 @@ export default function ContactSection() {
           <div className="min-w-0 space-y-6">
 
             {/* Status Card */}
-            <div className="rounded-3xl bg-gradient-to-br from-cyan-500/10 via-zinc-900/70 to-teal-500/10 border border-cyan-500/20 p-6 sm:p-8 backdrop-blur-sm shadow-lg shadow-cyan-500/5">
+            <motion.div
+              initial={{ opacity: 0, y: 45 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ amount: 0.15 }}
+              transition={{
+                duration: 0.7,
+                delay: 0,
+                ease: "easeOut",
+              }}
+              className="rounded-3xl bg-gradient-to-br from-cyan-500/10 via-zinc-900/70 to-teal-500/10 border border-cyan-500/20 p-6 sm:p-8 backdrop-blur-sm shadow-lg shadow-cyan-500/5"
+            >
 
               <div className="flex items-center gap-3 mb-4">
                 <span className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse" />
@@ -150,13 +172,23 @@ export default function ContactSection() {
                 Node.js, Express.js, and MongoDB. I am open to internship and
                 entry-level opportunities.
               </p>
-            </div>
+            </motion.div>
 
             {/* Contact Cards */}
             <div className="space-y-3">
 
               {/* Email */}
-              <div className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-blue-500/10 to-sky-500/5 border border-blue-500/20 hover:border-blue-400/50 hover:shadow-lg hover:shadow-blue-500/10 transition-all group">
+              <motion.div
+                initial={{ opacity: 0, y: 45 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ amount: 0.15 }}
+                transition={{
+                  duration: 0.7,
+                  delay: 0.08,
+                  ease: "easeOut",
+                }}
+                className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-blue-500/10 to-sky-500/5 border border-blue-500/20 hover:border-blue-400/50 hover:shadow-lg hover:shadow-blue-500/10 group"
+              >
 
                 <div className="flex items-center gap-3 min-w-0">
 
@@ -196,125 +228,179 @@ export default function ContactSection() {
                     </span>
                   )}
                 </button>
-              </div>
+              </motion.div>
 
               {/* Phone */}
-              <a
-                href="tel:+8801812708893"
-                onClick={handlePhoneClick}
-                className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-green-500/5 border border-emerald-500/20 hover:border-emerald-400/50 hover:shadow-lg hover:shadow-emerald-500/10 transition-all group cursor-pointer"
+              <motion.div
+                initial={{ opacity: 0, y: 45 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ amount: 0.15 }}
+                transition={{
+                  duration: 0.7,
+                  delay: 0.16,
+                  ease: "easeOut",
+                }}
               >
-                <div className="flex items-center gap-3 min-w-0">
+                <a
+                  href="tel:+8801812708893"
+                  onClick={handlePhoneClick}
+                  className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-green-500/5 border border-emerald-500/20 hover:border-emerald-400/50 hover:shadow-lg hover:shadow-emerald-500/10 group cursor-pointer"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
 
-                  <div className="w-10 h-10 shrink-0 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-400">
-                    <Phone className="w-5 h-5" />
-                  </div>
-
-                  <div>
-                    <div className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">
-                      Phone & WhatsApp Number
+                    <div className="w-10 h-10 shrink-0 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-400">
+                      <Phone className="w-5 h-5" />
                     </div>
 
-                    <div className="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors">
-                      +880 1812-708893
+                    <div>
+                      <div className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">
+                        Phone & WhatsApp Number
+                      </div>
+
+                      <div className="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors">
+                        +880 1812-708893
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <span className="text-xs shrink-0 text-zinc-400 group-hover:text-emerald-300 transition-colors">
-                  Contact →
-                </span>
-              </a>
+                  <span className="text-xs shrink-0 text-zinc-400 group-hover:text-emerald-300 transition-colors">
+                    Contact →
+                  </span>
+                </a>
+              </motion.div>
 
               {/* Facebook */}
-              <a
-                href="https://www.facebook.com/profile.php?id=61594243635571"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-indigo-500/10 to-blue-500/5 border border-indigo-500/20 hover:border-indigo-400/50 hover:shadow-lg hover:shadow-indigo-500/10 transition-all group"
+              <motion.div
+                initial={{ opacity: 0, y: 45 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ amount: 0.15 }}
+                transition={{
+                  duration: 0.7,
+                  delay: 0.24,
+                  ease: "easeOut",
+                }}
               >
-                <div className="flex items-center gap-3 min-w-0">
+                <a
+                  href="https://www.facebook.com/profile.php?id=61594243635571"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-indigo-500/10 to-blue-500/5 border border-indigo-500/20 hover:border-indigo-400/50 hover:shadow-lg hover:shadow-indigo-500/10 group"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
 
-                  <div className="w-10 h-10 shrink-0 rounded-xl bg-indigo-500/15 flex items-center justify-center text-indigo-400">
-                    <FacebookIcon className="w-5 h-5" />
-                  </div>
-
-                  <div className="min-w-0">
-                    <div className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">
-                      Facebook Profile
+                    <div className="w-10 h-10 shrink-0 rounded-xl bg-indigo-500/15 flex items-center justify-center text-indigo-400">
+                      <FacebookIcon className="w-5 h-5" />
                     </div>
 
-                    <div className="text-sm font-semibold text-white group-hover:text-indigo-300 transition-colors">
-                      Visit My Facebook
+                    <div className="min-w-0">
+                      <div className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">
+                        Facebook Profile
+                      </div>
+
+                      <div className="text-sm font-semibold text-white group-hover:text-indigo-300 transition-colors">
+                        Visit My Facebook
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <span className="text-xs shrink-0 text-zinc-400 group-hover:text-indigo-300 transition-colors">
-                  Visit →
-                </span>
-              </a>
+                  <span className="text-xs shrink-0 text-zinc-400 group-hover:text-indigo-300 transition-colors">
+                    Visit →
+                  </span>
+                </a>
+              </motion.div>
 
               {/* GitHub */}
-              <a
-                href="https://github.com/shahariarshorot21"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-violet-500/10 to-purple-500/5 border border-violet-500/20 hover:border-violet-400/50 hover:shadow-lg hover:shadow-violet-500/10 transition-all group"
+              <motion.div
+                initial={{ opacity: 0, y: 45 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ amount: 0.15 }}
+                transition={{
+                  duration: 0.7,
+                  delay: 0.32,
+                  ease: "easeOut",
+                }}
               >
-                <div className="flex items-center gap-3 min-w-0">
+                <a
+                  href="https://github.com/shahariarshorot21"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-violet-500/10 to-purple-500/5 border border-violet-500/20 hover:border-violet-400/50 hover:shadow-lg hover:shadow-violet-500/10 group"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
 
-                  <div className="w-10 h-10 shrink-0 rounded-xl bg-violet-500/15 flex items-center justify-center text-violet-400">
-                    <GithubIcon className="w-5 h-5" />
-                  </div>
-
-                  <div className="min-w-0">
-                    <div className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">
-                      GitHub Profile
+                    <div className="w-10 h-10 shrink-0 rounded-xl bg-violet-500/15 flex items-center justify-center text-violet-400">
+                      <GithubIcon className="w-5 h-5" />
                     </div>
 
-                    <div className="text-sm font-semibold text-white group-hover:text-violet-300 transition-colors break-all">
-                      github.com/shahariarshorot21
+                    <div className="min-w-0">
+                      <div className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">
+                        GitHub Profile
+                      </div>
+
+                      <div className="text-sm font-semibold text-white group-hover:text-violet-300 transition-colors break-all">
+                        github.com/shahariarshorot21
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <span className="text-xs shrink-0 text-zinc-400 group-hover:text-violet-300 transition-colors">
-                  Visit →
-                </span>
-              </a>
+                  <span className="text-xs shrink-0 text-zinc-400 group-hover:text-violet-300 transition-colors">
+                    Visit →
+                  </span>
+                </a>
+              </motion.div>
 
               {/* LinkedIn */}
-              <a
-                href="https://www.linkedin.com/in/shahariar-shorot-294139431"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-sky-500/10 to-cyan-500/5 border border-sky-500/20 hover:border-sky-400/50 hover:shadow-lg hover:shadow-sky-500/10 transition-all group"
+              <motion.div
+                initial={{ opacity: 0, y: 45 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ amount: 0.15 }}
+                transition={{
+                  duration: 0.7,
+                  delay: 0.40,
+                  ease: "easeOut",
+                }}
               >
-                <div className="flex items-center gap-3 min-w-0">
+                <a
+                  href="https://www.linkedin.com/in/shahariar-shorot-294139431"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-sky-500/10 to-cyan-500/5 border border-sky-500/20 hover:border-sky-400/50 hover:shadow-lg hover:shadow-sky-500/10 group"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
 
-                  <div className="w-10 h-10 shrink-0 rounded-xl bg-sky-500/15 flex items-center justify-center text-sky-400">
-                    <LinkedinIcon className="w-5 h-5" />
-                  </div>
-
-                  <div className="min-w-0">
-                    <div className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">
-                      LinkedIn Profile
+                    <div className="w-10 h-10 shrink-0 rounded-xl bg-sky-500/15 flex items-center justify-center text-sky-400">
+                      <LinkedinIcon className="w-5 h-5" />
                     </div>
 
-                    <div className="text-sm font-semibold text-white group-hover:text-sky-300 transition-colors break-all">
-                      linkedin.com/in/shahariar-shorot
+                    <div className="min-w-0">
+                      <div className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">
+                        LinkedIn Profile
+                      </div>
+
+                      <div className="text-sm font-semibold text-white group-hover:text-sky-300 transition-colors break-all">
+                        linkedin.com/in/shahariar-shorot
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <span className="text-xs shrink-0 text-zinc-400 group-hover:text-sky-300 transition-colors">
-                  Visit →
-                </span>
-              </a>
+                  <span className="text-xs shrink-0 text-zinc-400 group-hover:text-sky-300 transition-colors">
+                    Visit →
+                  </span>
+                </a>
+              </motion.div>
 
               {/* Location */}
-              <div className="flex items-center gap-3 p-4 rounded-2xl bg-gradient-to-r from-teal-500/10 to-green-500/5 border border-teal-500/20 hover:border-teal-400/40 transition-all">
+              <motion.div
+                initial={{ opacity: 0, y: 45 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ amount: 0.15 }}
+                transition={{
+                  duration: 0.7,
+                  delay: 0.48,
+                  ease: "easeOut",
+                }}
+                className="flex items-center gap-3 p-4 rounded-2xl bg-gradient-to-r from-teal-500/10 to-green-500/5 border border-teal-500/20 hover:border-teal-400/40"
+              >
 
                 <div className="w-10 h-10 shrink-0 rounded-xl bg-teal-500/15 flex items-center justify-center text-teal-400">
                   <MapPin className="w-5 h-5" />
@@ -329,7 +415,7 @@ export default function ContactSection() {
                     Bangladesh (GMT+6) • Remote Worldwide
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
             </div>
           </div>
@@ -337,7 +423,17 @@ export default function ContactSection() {
           {/* RIGHT SIDE: CONTACT FORM */}
           <div className="min-w-0">
 
-            <div className="rounded-3xl bg-zinc-900/70 border border-white/10 p-6 sm:p-8 lg:p-9 backdrop-blur-sm shadow-2xl">
+            <motion.div
+              initial={{ opacity: 0, y: 45 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ amount: 0.15 }}
+              transition={{
+                duration: 0.7,
+                delay: 0.08,
+                ease: "easeOut",
+              }}
+              className="rounded-3xl bg-zinc-900/70 border border-white/10 p-6 sm:p-8 lg:p-9 backdrop-blur-sm shadow-2xl"
+            >
 
               {/* Form Header */}
               <div className="mb-7">
@@ -466,7 +562,7 @@ export default function ContactSection() {
                 </p>
 
               </form>
-            </div>
+            </motion.div>
           </div>
 
         </div>
