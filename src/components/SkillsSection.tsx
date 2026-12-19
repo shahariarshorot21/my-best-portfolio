@@ -184,6 +184,11 @@ export default function SkillsSection() {
           level: "Project Experience",
           desc: "Working with NoSQL databases and document-based data",
         },
+        {
+          name: "mongos",
+          level: "Learning",
+          desc: "MongoDB sharding router for routing queries and operations across sharded clusters",
+        },
       ],
     },
     {
