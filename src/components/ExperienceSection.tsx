@@ -142,7 +142,10 @@ export default function ExperienceSection() {
   ];
 
   return (
-    <section id="experience" className="py-24 bg-black relative">
+    <section
+      id="education"
+      className="py-24 bg-black relative scroll-mt-24"
+    >
       {/* Background Glow */}
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -182,7 +185,7 @@ export default function ExperienceSection() {
                 <motion.div
                   initial={{ opacity: 0, y: 60 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ amount: 0.15,}}
+                  viewport={{ amount: 0.15 }}
                   transition={{
                     duration: 1.1,
                     delay: idx * 0.12,
