@@ -361,7 +361,7 @@ export default function ContactSection() {
                 }}
               >
                 <a
-                  href="https://www.linkedin.com/in/shahariar-shorot-294139431"
+                  href="https://www.linkedin.com/in/shahariar-shorot-a02810459"
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-sky-500/10 to-cyan-500/5 border border-sky-500/20 hover:border-sky-400/50 hover:shadow-lg hover:shadow-sky-500/10 group"
